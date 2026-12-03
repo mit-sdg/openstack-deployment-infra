@@ -3,27 +3,23 @@
 @import '@openstack-platform/ui/ui.css';
 
 @layer ui {
-  .ui-code:has(.app-log-line) {
+  /* Each line is its own grid: subgrid rows are sized before long messages
+     wrap in some browsers, so wrapped text overlapped the lines below. Local
+     times are always HH:MM:SS.mmm, so a fixed column keeps them aligned. */
+  .app-log-line {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-columns: 12ch minmax(0, 1fr);
     column-gap: var(--ui-space-4);
+    min-height: var(--ui-leading-sm);
   }
-  .ui-code:has(.app-log-line):not(:has(.app-log-time)) {
+  .ui-code:not(:has(.app-log-time)) .app-log-line {
     grid-template-columns: minmax(0, 1fr);
     column-gap: 0;
   }
-  .app-log-line {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    min-height: var(--ui-leading-sm);
-  }
   .app-log-time {
-    flex: none;
     white-space: pre;
   }
   .app-log-message {
-    grid-column: -2 / -1;
     min-width: 0;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
